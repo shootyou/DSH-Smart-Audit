@@ -6,6 +6,7 @@
 
 - npm dual-use content declaration: `package.json` now declares `"contentPolicy": { "class": "dual-use" }` and the published package includes a root `DISCLOSURE` file describing the security-relevant capabilities, intended legitimate use, and safety controls.
 - `DISCLOSURE` is part of `files`; original code remains MIT, third-party YARA rules remain GPL-2.0 (see `NOTICE`).
+- Added `README.en.md` with a top-of-page language switch between Chinese and English, and added explicit GitHub Release/tarball installation commands while npm review is pending.
 - Test suite: 80/80 passing; presentation metadata checks cover the dual-use declaration.
 
 ## 0.4.4 (2026-12-26)

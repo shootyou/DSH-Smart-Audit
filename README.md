@@ -1,5 +1,7 @@
 # DSH 智巡（DSH Smart Audit）
 
+**简体中文** | [English](README.en.md)
+
 ![License: MIT](https://img.shields.io/badge/License-MIT-2ea44f.svg)
 ![Agentless: SSH only](https://img.shields.io/badge/Agentless-SSH%20only-12324A.svg)
 ![Linux: Tier 1 & Tier 2](https://img.shields.io/badge/Linux-Tier%201%20%26%202-17a39a.svg)
@@ -57,9 +59,30 @@
 
 ---
 
+## 安装
+
+> npm 版本审核期间，推荐先从 GitHub Release 安装；npm 审核通过后也可以直接安装 npm 包。
+
+1. 下载预构建包 [dsh-smart-audit-0.4.5.tgz](https://github.com/shootyou/DSH-Smart-Audit/releases/download/v0.4.5/dsh-smart-audit-0.4.5.tgz)。
+2. 在终端安装（把 `desktop` 换成你实际使用的 DSH profile；Web 部署通常使用 `web`）：
+
+```bash
+dsh plugin --profile desktop add ./dsh-smart-audit-0.4.5.tgz
+```
+
+也可以直接从固定 commit 安装：
+
+```bash
+dsh plugin --profile desktop add github:shootyou/DSH-Smart-Audit#f060942c8db09fb372abf786aa588b8f8d4fb5dc
+```
+
+安装后在 DSH 插件管理中启用 **DSH 智巡**，从侧边栏打开工作台。
+
+---
+
 ## 3 分钟跑通第一次巡检
 
-1. **安装插件**：在 DSH 插件管理中安装并启用 **DSH 智巡**，从侧边栏打开工作台。
+1. **安装插件**：按上方「安装」启用 **DSH 智巡**，从侧边栏打开工作台。
 2. **纳管主机**：进入「节点」页，直接从 `~/.ssh/config` 勾选目标服务器，只读预检会自动确认发行版兼容性。
 3. **启动扫描**：*(可选)* 点击「准备轻量依赖」按需补充 `python3` / `lynis` / `yara` 等工具（不装常驻代理），随后跑一次**标准扫描**。
 4. **AI 划重点**：*(可选)* 在 AI 设置中确认脱敏说明后，一键让 AI 对发现项做风险归因与批量修复排序（随时可撤回同意）。
@@ -91,7 +114,7 @@
 - 部分 Tier 2 发行版（RHEL 系真实主机、Fedora、SUSE/openSUSE、Alpine、国产衍生发行版）主要以夹具测试与实时数据源结构验证；在将此插件用于生产前，建议先在目标发行版的虚拟机中验证一次 dnf/apk 模拟与执行、OpenRC/系统服务采集及可选工具的可用性。
 - SUSE/openSUSE 仅提供只读巡检与可用更新提示，不自动执行 zypper 修复；Fedora、CentOS Stream、openEuler、Anolis、Kylin 等使用可用更新提示而非逐条 CVE 公告；UOS/Deepin 暂无系统包漏洞引擎。
 - 软件包升级不会自动回滚，需依赖包缓存、仓库旧版本或主机快照按方案中的回滚说明人工处理；sysctl 加固可在验证后从修复记录回滚。
-- 无报告导出/剪贴板导出功能；AI 设置与后端提示目前仅提供中文，英文界面文案已提供但后端提示仍为中文。
+- 无报告导出/剪贴板导出功能；AI 设置与后端提示目前仅提供中文，英文界面文案已提供，但后端提示与部分服务端生成的发现项文本仍为中文。
 - 不提供漏洞利用验证、口令猜测、端口/网络攻击扫描或自动封禁来源 IP。
 
 ## 许可证

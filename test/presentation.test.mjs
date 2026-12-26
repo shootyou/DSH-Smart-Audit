@@ -19,6 +19,7 @@ test('plugin metadata has a localized title, concise description and single-imag
   assert.match(patch, /name: 'dsh-smart-audit'/)
   assert.ok(pkg.files.includes('docs'))
   assert.ok(pkg.files.includes('locale'))
+  assert.ok(pkg.files.includes('README.en.md'))
   assert.ok(!pkg.files.includes('CHANGELOG.md'))
   assert.ok(!pkg.files.includes('ROADMAP.md'))
   for (const locale of ['zh', 'en']) {
@@ -55,8 +56,9 @@ test('public-facing copy contains no internal host aliases or development milest
   const pkg = JSON.parse(read('package.json'))
   const localeTexts = ['zh', 'en'].map((l) => read(`locale/${l}.json`)).join('\n')
   const readme = read('README.md')
+  const readmeEn = read('README.en.md')
   const detail = read('docs/DETAIL.md') + read('docs/DETAIL.zh.md')
-  for (const text of [localeTexts, readme, detail]) {
+  for (const text of [localeTexts, readme, readmeEn, detail]) {
     assert.ok(!/(?:node-a|node-b)|\/Users\/|@hotmail\.com/i.test(text))
     assert.ok(!/\b0\.4\.0-alpha\.\d+/.test(text))
     assert.ok(!/ROADMAP\.md/.test(text))
@@ -72,6 +74,10 @@ test('public-facing copy contains no internal host aliases or development milest
   assert.deepEqual([...storeIcon.subarray(0, 8)], [0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a])
   assert.ok(pkg.files.includes('screenshots.json') && pkg.files.includes('assets'))
   assert.match(readme, /docs\/screenshots\/home-demo\.png/)
+  assert.match(readmeEn, /docs\/screenshots\/home-demo\.png/)
+  assert.match(readme, /^\*\*简体中文\*\* \| \[English\]\(README\.en\.md\)$/m)
+  assert.match(readmeEn, /^\[简体中文\]\(README\.md\) \| \*\*English\*\*$/m)
   assert.match(readme, /演示数据/)
+  assert.match(readmeEn, /demo data/i)
   assert.ok(!/release summary|发布总结|内部测试|实测/.test(readme))
 })
