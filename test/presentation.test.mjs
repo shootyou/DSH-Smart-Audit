@@ -9,8 +9,11 @@ const read = (rel) => fs.readFileSync(path.join(ROOT, rel), 'utf8')
 
 test('plugin metadata has a localized title, concise description and single-image detail document', () => {
   const pkg = JSON.parse(read('package.json'))
-  assert.equal(pkg.version, '0.4.4')
+  assert.equal(pkg.version, '0.4.5')
   assert.equal(pkg.name, 'dsh-smart-audit')
+  assert.deepEqual(pkg.contentPolicy, { class: 'dual-use' })
+  assert.ok(pkg.files.includes('DISCLOSURE'))
+  assert.ok(read('DISCLOSURE').trim().length > 200)
   const patch = read('cordis.patch.yml')
   assert.match(patch, /id: smart-audit/)
   assert.match(patch, /name: 'dsh-smart-audit'/)

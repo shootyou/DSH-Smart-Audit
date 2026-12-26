@@ -1,0 +1,87 @@
+DSH Smart Audit — Dual-Use Content Disclosure
+==============================================
+
+This file describes the security-relevant ("dual-use") functionality of the
+DSH Smart Audit package and its intended legitimate use. It supplements the
+README, LICENSE, NOTICE, and docs/DATA_FLOWS.md.
+
+Package: dsh-smart-audit (DSH 智巡 / DSH Smart Audit)
+Repository: https://github.com/shootyou/DSH-Smart-Audit
+Licenses: original code and documentation are MIT; third-party YARA rules
+under rules/yara/ are GPL-2.0 (see NOTICE and rules/yara/).
+
+Intended use
+------------
+The package is a defensive Linux server security inspection and
+human-approved remediation workbench for owners and administrators of
+servers they are authorized to manage. It runs inside DeepSeek Harness on
+the administrator's machine and connects over SSH to servers the user
+explicitly enrolls, typically from their own ~/.ssh/config. It is intended
+to help administrators find security weaknesses, prioritize them, and apply
+reviewed fixes. It is not intended for unauthorized access, exploitation,
+credential theft, fraud, or attacking third parties.
+
+Dual-use functionality
+----------------------
+1. SSH-based inspection and collection. After explicit enrollment and a
+   read-only preflight, the plugin executes inspection scripts over the
+   user's existing SSH connection and credentials. These collect package
+   inventories, system and security configuration, listening ports, account
+   and SSH posture, authentication/web log summaries, and optional security
+   tool results (Lynis, YARA, rkhunter). Scripts may use sudo when the user's
+   account is configured for non-interactive administrative commands.
+2. YARA WebShell detection. rules/yara/ bundles third-party malware detection
+   signatures from Yara-Rules/rules (GPL-2.0, attribution preserved). The
+   signatures contain strings associated with webshells for detection; they
+   are not executed as code. For optional deep inspection, the rule text is
+   base64-encoded only to transport it without quoting problems to the
+   selected server, where it is matched locally by the YARA scanner. The
+   package contains no install/postinstall scripts, binary executables, or
+   remote persistent agent.
+3. Vulnerability lookup. The plugin queries public vulnerability metadata
+   services to correlate installed packages and application dependencies
+   with known advisories and exploitability data.
+4. Human-approved remediation. The plugin can prepare package upgrades
+   (apt, dnf, apk) and sysctl hardening plans for the user-selected server.
+   A plan is executed only after the user reviews its version changes,
+   dependency impact, reboot guidance, and rollback notes and explicitly
+   approves it. Before execution the package re-simulates dependencies and
+   blocks unexpected removals, replacements, or unrelated additions. It
+   backs up relevant package/sysctl state, automatically rescans after an
+   approved fix, records an audit history, and does not automatically reboot
+   the server or automatically roll back package upgrades. The plugin has
+   no arbitrary command console exposed to the AI model.
+5. Optional AI assistance. Only when the user invokes an AI action does the
+   plugin send redacted structured summaries to the DSH model configured by
+   the user. Hostnames, IPs, usernames, paths, raw logs, configuration text,
+   and credentials are not sent. The model has no permission to execute
+   commands or change nodes; its output is advisory.
+
+Network behavior and data handling
+----------------------------------
+- SSH traffic goes only from the DSH host to nodes the user enrolls.
+- Vulnerability/geo lookups use public services described in README and
+  docs/DATA_FLOWS.md (OSV.dev, Ubuntu Security Notices, endoflife.date,
+  CISA KEV, FIRST EPSS, and ipwho.is for public-IP geo hints).
+- Optional AI requests go through the DSH model configured by the user and
+  only after consent; no hidden telemetry or third-party exfiltration is
+  included.
+- State is stored locally under $DSH_HOME/smart-audit/ and on the selected
+  node's temporary inspection area; no persistent remote agent is left by
+  the plugin.
+
+Safety controls
+---------------
+- Node enrollment requires the user's SSH configuration and a read-only
+  preflight compatibility check.
+- Collection is scoped to the enrolled server and run as a transient
+  streamed inspection, not a background daemon.
+- Any state-changing action requires an explicit human-approved plan with
+  dependency simulation, backup/rollback notes, and post-change verification.
+- The plugin does not exploit vulnerabilities, crack passwords, perform
+  network/port attacks, exfiltrate credentials, mine cryptocurrency, or
+  persist an agent.
+
+Contact
+-------
+Questions or security reports: https://github.com/shootyou/DSH-Smart-Audit/issues

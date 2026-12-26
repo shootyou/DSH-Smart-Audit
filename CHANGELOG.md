@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.4.5 (2026-12-26)
+
+### Changed
+
+- npm dual-use content declaration: `package.json` now declares `"contentPolicy": { "class": "dual-use" }` and the published package includes a root `DISCLOSURE` file describing the security-relevant capabilities, intended legitimate use, and safety controls.
+- `DISCLOSURE` is part of `files`; original code remains MIT, third-party YARA rules remain GPL-2.0 (see `NOTICE`).
+- Test suite: 80/80 passing; presentation metadata checks cover the dual-use declaration.
+
 ## 0.4.4 (2026-12-26)
 
 Complete package/codebase rename from the former Server Ctrl identity to DSH Smart Audit, with compatibility migration for existing installs and stored data.

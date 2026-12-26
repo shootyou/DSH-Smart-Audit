@@ -1,7 +1,10 @@
 {
   "name": "dsh-smart-audit",
-  "version": "0.4.4",
+  "version": "0.4.5",
   "private": false,
+  "contentPolicy": {
+    "class": "dual-use"
+  },
   "type": "module",
   "description": "DSH Smart Audit — AI-assisted Linux server security inspection and human-approved remediation for DeepSeek Harness.",
   "exports": {
@@ -23,6 +26,7 @@
     "package.json",
     "LICENSE",
     "NOTICE",
+    "DISCLOSURE",
     "screenshots.json",
     "assets"
   ],

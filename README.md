@@ -100,6 +100,10 @@
 
 `rules/yara/` 下包含来自 [Yara-Rules/rules](https://github.com/Yara-Rules/rules) 的第三方 YARA 规则，仍按 **GPL-2.0** 分发，不属于 MIT 许可范围；来源和许可证说明见 [NOTICE](NOTICE)、[rules/yara/SOURCE.txt](rules/yara/SOURCE.txt) 与 [rules/yara/LICENSE-Yara-Rules.txt](rules/yara/LICENSE-Yara-Rules.txt)。
 
+## 双用途披露
+
+本插件包含漏洞扫描、YARA WebShell 特征检测与经用户明确审批后执行的远程修复能力，属于 npm 双用途内容；已在 `package.json` 中声明 `contentPolicy.class = "dual-use"`，完整的能力边界、预期合法用途与安全控制见 [DISCLOSURE](DISCLOSURE)。
+
 ## 开发
 
 ```bash
