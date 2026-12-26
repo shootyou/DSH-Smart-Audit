@@ -1,0 +1,65 @@
+{
+  "name": "dsh-smart-audit",
+  "version": "0.4.4",
+  "private": false,
+  "type": "module",
+  "description": "DSH Smart Audit — AI-assisted Linux server security inspection and human-approved remediation for DeepSeek Harness.",
+  "exports": {
+    ".": "./lib/index.js",
+    "./client": "./lib/client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib",
+    "scripts",
+    "rules",
+    "locale",
+    "cordis.patch.yml",
+    "icon.svg",
+    "README.md",
+    "docs",
+    "package.json",
+    "LICENSE",
+    "NOTICE",
+    "screenshots.json",
+    "assets"
+  ],
+  "engines": {
+    "dsh": "^0.3.0-rc.4"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": [
+        "@deepseek-ai/dsh-client-locale"
+      ]
+    }
+  },
+  "license": "MIT",
+  "author": "DSH Smart Audit contributors",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/shootyou/DSH-Smart-Audit.git"
+  },
+  "homepage": "https://github.com/shootyou/DSH-Smart-Audit#readme",
+  "bugs": {
+    "url": "https://github.com/shootyou/DSH-Smart-Audit/issues"
+  },
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "linux",
+    "security",
+    "server-audit",
+    "ai"
+  ]
+}

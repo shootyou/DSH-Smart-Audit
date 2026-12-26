@@ -1,0 +1,16 @@
+DSH Smart Audit
+Copyright (c) 2026 DSH Smart Audit contributors
+
+This project's original source code and documentation are licensed under the
+MIT License (see LICENSE). The third-party files listed below remain under
+their own licenses and are not relicensed by the MIT License.
+
+Bundled YARA rules
+------------------
+Directory: rules/yara/
+Source: https://github.com/Yara-Rules/rules (webshells), commit
+        0f93570194a80d2f2032869055808b0ddcdfb360
+License: GNU General Public License, version 2 (GPL-2.0)
+See rules/yara/SOURCE.txt and rules/yara/LICENSE-Yara-Rules.txt for the
+original attribution and license text. These rule files are distributed as
+separate third-party works alongside the plugin.

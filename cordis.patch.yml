@@ -1,0 +1,4 @@
+- insert:
+    - id: smart-audit
+      name: 'dsh-smart-audit'
+      config: {}

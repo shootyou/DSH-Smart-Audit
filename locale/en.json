@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "DSH Smart Audit",
+    "description": "Open DSH Smart Audit in the DSH sidebar to run read-only security inspections of Linux servers over SSH: resources, ports, deployed components and runtimes, baseline posture and login/Web risk evidence, OS/component vulnerability matching, and human-approved remediation plans (apt/dnf/apk upgrades and reversible sysctl hardening; no automatic reboot). On demand, it calls your current DSH default model for risk triage and component/policy draft suggestions — only redacted summaries are sent, consent is required first, and output is advisory and applied only by you. Collection runs transiently on each node with no resident agent; nothing changes on a node except user-approved remediation and lightweight tool installation. Disabling the plugin stops inspections (local data stays under the DSH data directory). Supports Ubuntu, Debian, RHEL-family and Alpine Linux (some releases are read-only or update-hint only); Windows/macOS/BSD hosts are not supported.",
+    "detail": "docs/DETAIL.md"
+  }
+}
