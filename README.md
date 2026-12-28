@@ -129,6 +129,12 @@ dsh plugin --profile desktop add github:shootyou/DSH-Smart-Audit#v0.4.6
 
 本插件包含漏洞扫描、YARA WebShell 特征检测与经用户明确审批后执行的远程修复能力，属于 npm 双用途内容；已在 `package.json` 中声明 `contentPolicy.class = "dual-use"`，完整的能力边界、预期合法用途与安全控制见 [DISCLOSURE](DISCLOSURE)。
 
+## 收录授权
+
+本项目授权 [DSH Plugin](https://dsh-plugin.org/) 收录本仓库，并在该站展示插件信息。
+
+This project authorizes [DSH Plugin](https://dsh-plugin.org/) to list this repository and display its plugin information.
+
 ## 开发
 
 ```bash

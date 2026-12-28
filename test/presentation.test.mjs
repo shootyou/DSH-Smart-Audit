@@ -79,6 +79,9 @@ test('public-facing copy contains no internal host aliases or development milest
   assert.match(readmeEn, /docs\/screenshots\/home-demo\.png/)
   assert.match(readme, /^\*\*简体中文\*\* \| \[English\]\(README\.en\.md\)$/m)
   assert.match(readmeEn, /^\[简体中文\]\(README\.md\) \| \*\*English\*\*$/m)
+  const listingStatement = '本项目授权 [DSH Plugin](https://dsh-plugin.org/) 收录本仓库，并在该站展示插件信息。'
+  assert.ok(readme.includes(listingStatement), 'README includes DSH Plugin listing authorization')
+  assert.ok(readmeEn.includes(listingStatement), 'English README includes DSH Plugin listing authorization')
   assert.match(readme, /演示数据/)
   assert.match(readmeEn, /demo data/i)
   assert.ok(!/release summary|发布总结|内部测试|实测/.test(readme))

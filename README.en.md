@@ -129,6 +129,12 @@ Original code and documentation in this project are licensed under the **MIT Lic
 
 This plugin provides vulnerability scanning, YARA WebShell signature detection, and remote remediation executed only after explicit user approval. It is dual-use content under npm's policy: `package.json` declares `contentPolicy.class = "dual-use"`, and the full capability boundaries, intended legitimate use, and safety controls are in [DISCLOSURE](DISCLOSURE).
 
+## Listing authorization
+
+本项目授权 [DSH Plugin](https://dsh-plugin.org/) 收录本仓库，并在该站展示插件信息。
+
+This project authorizes [DSH Plugin](https://dsh-plugin.org/) to list this repository and display its plugin information.
+
 ## Development
 
 ```bash
