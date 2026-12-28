@@ -63,17 +63,19 @@
 
 > npm 版本审核期间，推荐先从 GitHub Release 安装；npm 审核通过后也可以直接安装 npm 包。
 
-1. 下载预构建包 [dsh-smart-audit-0.4.5.tgz](https://github.com/shootyou/DSH-Smart-Audit/releases/download/v0.4.5/dsh-smart-audit-0.4.5.tgz)。
+需要 DSH `0.3.0-rc.4+` 或 `0.4.x`（当前已在 `0.4.0-rc.1` 验证）。
+
+1. 下载预构建包 [dsh-smart-audit-0.4.6.tgz](https://github.com/shootyou/DSH-Smart-Audit/releases/download/v0.4.6/dsh-smart-audit-0.4.6.tgz)。
 2. 在终端安装（把 `desktop` 换成你实际使用的 DSH profile；Web 部署通常使用 `web`）：
 
 ```bash
-dsh plugin --profile desktop add ./dsh-smart-audit-0.4.5.tgz
+dsh plugin --profile desktop add ./dsh-smart-audit-0.4.6.tgz
 ```
 
 也可以直接从固定 commit 安装：
 
 ```bash
-dsh plugin --profile desktop add github:shootyou/DSH-Smart-Audit#f060942c8db09fb372abf786aa588b8f8d4fb5dc
+dsh plugin --profile desktop add github:shootyou/DSH-Smart-Audit#v0.4.6
 ```
 
 安装后在 DSH 插件管理中启用 **DSH 智巡**，从侧边栏打开工作台。

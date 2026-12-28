@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.4.6 (2026-12-28)
+
+### Changed
+
+- DSH 0.4 compatibility: `engines.dsh` is now `^0.3.0-rc.4 || ^0.4.0-rc.1`; the bundle loads and its Host row and Client slots activate on DSH 0.4.0-rc.1.
+- Reviewed the DSH v0.4.0-alpha.1–alpha.3 upgrade notes against the plugin surfaces: the exact Fetch route registration (`connection.fetch.register`), `agentDefaultModel.currentSelection`, LLM `prepareCall`/`stream`, and the `main` / `plugins.bundle.config` / `sidebar.panellist` slots remain compatible. No behavioral code changes were required.
+- README installation references updated to v0.4.6.
+
 ## 0.4.5 (2026-12-26)
 
 ### Changed

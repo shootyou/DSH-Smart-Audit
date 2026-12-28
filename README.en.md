@@ -63,17 +63,19 @@ Reuse `~/.ssh/config` to enroll nodes with one selection; a read-only preflight 
 
 > While the npm version is under review, installing from the GitHub Release is recommended. Once the npm review passes, installing the npm package is also supported.
 
-1. Download the prebuilt package [dsh-smart-audit-0.4.5.tgz](https://github.com/shootyou/DSH-Smart-Audit/releases/download/v0.4.5/dsh-smart-audit-0.4.5.tgz).
+Requires DSH `0.3.0-rc.4+` or `0.4.x` (currently verified on `0.4.0-rc.1`).
+
+1. Download the prebuilt package [dsh-smart-audit-0.4.6.tgz](https://github.com/shootyou/DSH-Smart-Audit/releases/download/v0.4.6/dsh-smart-audit-0.4.6.tgz).
 2. Install it from a terminal (replace `desktop` with the DSH profile you actually use; web deployments usually use `web`):
 
 ```bash
-dsh plugin --profile desktop add ./dsh-smart-audit-0.4.5.tgz
+dsh plugin --profile desktop add ./dsh-smart-audit-0.4.6.tgz
 ```
 
 Or install directly from a pinned commit:
 
 ```bash
-dsh plugin --profile desktop add github:shootyou/DSH-Smart-Audit#f060942c8db09fb372abf786aa588b8f8d4fb5dc
+dsh plugin --profile desktop add github:shootyou/DSH-Smart-Audit#v0.4.6
 ```
 
 After installation, enable **DSH Smart Audit** in DSH Plugin Manager and open the workbench from the sidebar.

@@ -9,8 +9,10 @@ const read = (rel) => fs.readFileSync(path.join(ROOT, rel), 'utf8')
 
 test('plugin metadata has a localized title, concise description and single-image detail document', () => {
   const pkg = JSON.parse(read('package.json'))
-  assert.equal(pkg.version, '0.4.5')
+  assert.equal(pkg.version, '0.4.6')
   assert.equal(pkg.name, 'dsh-smart-audit')
+  assert.ok(pkg.engines.dsh.includes('^0.3.0-rc.4'))
+  assert.ok(pkg.engines.dsh.includes('^0.4.0-rc.1'))
   assert.deepEqual(pkg.contentPolicy, { class: 'dual-use' })
   assert.ok(pkg.files.includes('DISCLOSURE'))
   assert.ok(read('DISCLOSURE').trim().length > 200)
